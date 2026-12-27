@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "EyeD assistant (demo)",
+  "version": "1.0",
+  "description": "Eye-health Q&A from trusted public sources. Calls the EyeD chat API on localhost:8000.",
+  "action": { "default_popup": "popup.html", "default_title": "EyeD assistant" },
+  "host_permissions": ["http://localhost:8000/*"]
+}

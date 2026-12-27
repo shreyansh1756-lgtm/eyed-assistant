@@ -1,0 +1,10 @@
+[
+  {"id": "nei-dry-eye", "title": "Dry Eye", "publisher": "National Eye Institute (NIH)", "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/dry-eye"},
+  {"id": "nhs-dry-eyes", "title": "Dry eyes", "publisher": "NHS (UK)", "url": "https://www.nhs.uk/conditions/dry-eyes/"},
+  {"id": "medlineplus-dry-eye", "title": "Dry eye syndrome", "publisher": "MedlinePlus (US National Library of Medicine)", "url": "https://medlineplus.gov/ency/article/000426.htm"},
+  {"id": "aao-screen-time", "title": "Protect your eyes from too much screen time", "publisher": "American Academy of Ophthalmology", "url": "https://www.aao.org/newsroom/news-releases/detail/protect-your-eyes-from-too-much-screen-time"},
+  {"id": "cleveland-eye-strain", "title": "Eye Strain", "publisher": "Cleveland Clinic", "url": "https://my.clevelandclinic.org/health/diseases/21059-eye-strain"},
+  {"id": "nhs-floaters-flashes", "title": "Floaters and flashes in the eyes", "publisher": "NHS (UK)", "url": "https://www.nhs.uk/conditions/floaters-and-flashes-in-the-eyes/"},
+  {"id": "nhs-red-eye", "title": "Red eye", "publisher": "NHS (UK)", "url": "https://www.nhs.uk/conditions/red-eye/"},
+  {"id": "nhs-eye-injuries", "title": "Eye injuries", "publisher": "NHS (UK)", "url": "https://www.nhs.uk/conditions/eye-injuries/"}
+]
