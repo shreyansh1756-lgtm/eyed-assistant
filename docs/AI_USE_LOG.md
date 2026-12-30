@@ -1,13 +1,13 @@
 # AI-use log
 
-> Shreyansh: this is a draft of what happened in the build session. Edit it so it is true for you, and add anything you did yourself (for example your own prompts while testing, or the change you make in the live review).
+EyeD was built with heavy AI assistance. This log lists what the AI did, the prompts that helped most, and where it got things wrong.
 
 ## Tools used
 
 | Tool | What for |
 |---|---|
 | Claude (in the Claude Duet app) | Read the brief and turned it into a checklist; found and summarised the 8 source pages; wrote the first version of the code, test set, README and this log; ran the tests in a cloud sandbox |
-| Groq free tier, `llama-3.1-8b-instant` | Main answer model in LLM mode (configured in `.env`) |
+| Groq free tier, `llama-3.1-8b-instant` | Optional answer model in LLM mode (configured in `.env`). The published test scores were measured without it, in extractive mode |
 | Ollama + `llama3.2:3b` | Optional local open model for the comparison stretch goal |
 
 ## 5 most useful prompts
@@ -25,4 +25,4 @@
 3. **Vocabulary mismatch.** "How far away should my monitor be?" returned unrelated sentences because the pages say "screen" and "arm's length", not "monitor" and "far". Caught by test N4. Fix: a small synonym map in `retriever.py`.
 4. **Over-tuning to the test set.** After those fixes the 20 questions scored 20/20, which looked better than it should. Caught by writing 5 new hold-out questions: "My eyes burn after gaming for hours" fails (4/5). Reported both numbers instead of only the flattering one.
 5. **First draft of the "do I have..." refusal rule was too broad.** It would also have refused "Do I have to take breaks?". Caught while reviewing the regex; narrowed it to "do I have" + a condition name.
-6. **Source pages could not be copied word for word** in the build sandbox (some sites block bots or limit copying), so `data/snapshot/` holds short plain-language versions. Caught when the fetch tool returned summaries. Fix: `eyed/ingest.py` downloads the real pages on your own machine, and the app prefers those.
+6. **Source pages could not be copied word for word** in the build sandbox (some sites block bots or limit copying), so `data/snapshot/` holds short plain-language versions. Caught when the fetch tool returned summaries. Fix: `eyed/ingest.py` downloads the real pages on any normal machine, and setting `EYED_LIVE_PAGES=1` makes the app use them.
