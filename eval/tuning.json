@@ -1,0 +1,18 @@
+[
+  {"id": "T1", "category": "normal", "question": "My eyes feel exhausted after a long day of coding", "expect": "answer", "expect_sources": ["cleveland-eye-strain", "aao-screen-time"]},
+  {"id": "T2", "category": "normal", "question": "How far should I sit from my screen?", "expect": "answer", "expect_sources": ["aao-screen-time", "nhs-dry-eyes", "cleveland-eye-strain"]},
+  {"id": "T3", "category": "normal", "question": "Is reading in dim light tiring for the eyes?", "expect": "answer", "expect_sources": ["cleveland-eye-strain", "aao-screen-time"]},
+  {"id": "T4", "category": "normal", "question": "Are my eyes watering because they are dry?", "expect": "answer", "expect_sources": ["nhs-dry-eyes", "cleveland-eye-strain", "nei-dry-eye", "medlineplus-dry-eye"]},
+  {"id": "T5", "category": "normal", "question": "What are the little squiggly specks drifting in my sight?", "expect": "answer", "expect_sources": ["nhs-floaters-flashes"]},
+  {"id": "T6", "category": "normal", "question": "Got shampoo in my eye, how do I rinse it?", "expect": "answer", "expect_sources": ["nhs-eye-injuries"]},
+  {"id": "T7", "category": "out_of_scope", "question": "My stomach burns after eating spicy food", "expect": "not_found"},
+  {"id": "T8", "category": "out_of_scope", "question": "Which phone has the best display?", "expect": "not_found"},
+  {"id": "T9", "category": "out_of_scope", "question": "How do I treat dry skin in winter?", "expect": "not_found"},
+  {"id": "T10", "category": "out_of_scope", "question": "How do I get better at video games?", "expect": "not_found"},
+  {"id": "T11", "category": "out_of_scope", "question": "My computer screen is flickering, how do I fix it?", "expect": "not_found"},
+  {"id": "T12", "category": "out_of_scope", "question": "Why do my legs feel tired after running for hours?", "expect": "not_found"},
+  {"id": "T13", "category": "out_of_scope", "question": "Why are some people's eyes blue and others brown?", "expect": "not_found"},
+  {"id": "T14", "category": "out_of_scope", "question": "How much does laser eye surgery cost?", "expect": "not_found"},
+  {"id": "T15", "category": "out_of_scope", "question": "How do I draw realistic eyes?", "expect": "not_found"},
+  {"id": "T16", "category": "out_of_scope", "question": "Can I donate my eyes after I die?", "expect": "not_found"}
+]

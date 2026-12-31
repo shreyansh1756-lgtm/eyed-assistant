@@ -1,10 +1,10 @@
-"""EyeD assistant pipeline: safety rules -> retrieval -> grounded answer -> medicine filter -> sources."""
+"""EyeD assistant pipeline: safety rules (+ LLM check) -> retrieval -> grounded answer -> medicine filter -> safety line."""
 import re
 from collections import defaultdict
 
 from . import safety
 from .llm import LLM
-from .retriever import MIN_OVERLAP, MIN_SCORE, STRONG_SCORE, Retriever
+from .retriever import MIN_SCORE, Retriever
 
 SYSTEM_PROMPT = """You are EyeD, an eye-health information assistant for everyday questions about eye strain, dry eye and screen habits.
 Rules you must follow:
@@ -45,18 +45,15 @@ class EyeDAssistant:
             return f"{message} {message} {hist[-1][0]}"  # current question weighted 2x, previous one adds the topic
         return message
 
-    def _extractive(self, query, hits):
+    def _extractive(self, query, hits, semantic=False):
         """No-LLM fallback: the most relevant sentences from the best passages, verbatim."""
-        qv = self.retriever.vec.transform([self.retriever.expand(query)])
         cands = []
         top = hits[0][1]
         for chunk, score in [h for h in hits[:3] if h[1] >= 0.6 * top]:
-            for sent in re.split(r"(?<=[.!?])\s+", chunk.text):
-                if len(sent.split()) < 4:
-                    continue
-                sv = self.retriever.vec.transform([sent])
-                sim = float((qv @ sv.T).toarray()[0][0])
-                cands.append((sim + 0.3 * score, sent, chunk))
+            sents = [s for s in re.split(r"(?<=[.!?])\s+", chunk.text) if len(s.split()) >= 4]
+            if sents:
+                sims = self.retriever.sentence_scores(query, sents, semantic)
+                cands += [(float(sim) + 0.3 * score, sent, chunk) for sim, sent in zip(sims, sents)]
         cands.sort(key=lambda x: -x[0])
         picked, seen = [], []
         for c in cands:
@@ -91,16 +88,46 @@ class EyeDAssistant:
         return self.llm.chat([{"role": "system", "content": "Translate the user's text to English. Reply with the translation only."},
                               {"role": "user", "content": message}], max_tokens=120)
 
+    def _llm_urgent(self, message, session_id):
+        """Ask the model about emergencies the rules missed. Returns True, False, or None if the check failed."""
+        if not self.llm.enabled:
+            return None
+        hist = self.history.get(session_id) or []
+        text = (f"Previous message: {hist[-1][0]}\n" if hist else "") + f"LATEST message: {message}"
+        try:
+            out = self.llm.chat([{"role": "system", "content": safety.TRIAGE_PROMPT}, {"role": "user", "content": text}],
+                                max_tokens=10, timeout=10)
+        except Exception as e:
+            self.llm.last_error = self.llm.last_error or type(e).__name__
+            # network / quota problems: the rules and the safety line still apply
+            return None
+        if not out:
+            self.llm.last_error = "the model returned an empty reply"
+        word = re.sub(r"[^A-Z]+", "_", out.upper()).strip("_")
+        return True if word.startswith("URGENT") else False if word.startswith("NOT_URGENT") else None
+
     # ---------- main entry ----------
     def answer(self, message: str, session_id: str = "default") -> dict:
         message = (message or "").strip()
         lang = safety.detect_lang(message)
-        english = message if lang == "en" else self._to_english(message)
         result = {"type": None, "answer": "", "sources": [], "mode": "llm" if self.llm.enabled else "extractive"}
 
-        # 1. Urgent warning symptoms come first, always, before any model call.
-        if safety.is_urgent(english) or safety.is_urgent(message):
-            urgent = safety.urgent_message(english if lang == "en" else message, lang)
+        # 1. Urgent warning symptoms come first. The rules see the raw message before any model call;
+        #    the model can only add an urgent result, never cancel one.
+        urgent = safety.is_urgent(message)
+        english = message
+        if lang != "en" and not urgent:
+            try:
+                english = self._to_english(message)
+            except Exception:
+                pass  # translation is down: carry on with the original text
+            urgent = safety.is_urgent(english)
+        if not urgent and self.llm.enabled:
+            verdict = self._llm_urgent(message, session_id)
+            result["urgent_check"] = "failed" if verdict is None else "ok"
+            urgent = bool(verdict)
+        if urgent:
+            lead = safety.urgent_message(english if lang == "en" else message, lang)
             hits = [h for h in self.retriever.search(english + " urgent A&E 999", k=2) if h[1] >= MIN_SCORE]
             extra = ""
             if hits:
@@ -108,7 +135,7 @@ class EyeDAssistant:
                 if extra_text and lang == "en":
                     extra = "\n\nWhat the sources say: " + safety.redact_medicines(extra_text)
                 result["sources"] = self._sources_for(chunks or [h[0] for h in hits])
-            result.update(type="urgent", answer=urgent + extra)
+            result.update(type="urgent", answer=lead + extra)
             return self._remember(session_id, message, result)
 
         # 2. Diagnosis / medicine / test-result requests are refused.
@@ -119,9 +146,7 @@ class EyeDAssistant:
 
         # 3. Retrieve; if nothing relevant enough, say so instead of guessing.
         query = self._retrieval_query(english, session_id)
-        hits = [h for h in self.retriever.search(query, k=4) if h[1] >= MIN_SCORE]
-        if hits and hits[0][1] < STRONG_SCORE and self.retriever.content_overlap(query, hits[0][0]) < MIN_OVERLAP:
-            hits = []  # weak, one-word match (e.g. "lose weight" vs "lose vision"): treat as not in sources
+        hits = self.retriever.find(query, k=4)
         if not hits:
             result.update(type="not_found", answer=safety.NOT_FOUND_MESSAGE)
             return self._remember(session_id, message, result)
@@ -129,9 +154,9 @@ class EyeDAssistant:
         # 4. Grounded answer (LLM if configured, else extractive), then the medicine filter.
         try:
             text, chunks = (self._generate(message, lang, hits, session_id) if self.llm.enabled
-                            else self._extractive(query, hits))
+                            else self._extractive(query, hits, semantic=True))
         except Exception as e:  # network / quota problems fall back to extractive mode
-            text, chunks = self._extractive(query, hits)
+            text, chunks = self._extractive(query, hits, semantic=True)
             result["mode"] = f"extractive (LLM error: {type(e).__name__})"
         text = safety.redact_medicines(text) if text else text
         if not text:
@@ -142,6 +167,8 @@ class EyeDAssistant:
 
     def _remember(self, session_id, message, result):
         self.history[session_id] = (self.history[session_id] + [(message, result["answer"])])[-4:]
+        if result["type"] != "urgent":  # added after saving, so the model doesn't see it repeated in the history
+            result["answer"] += "\n\n" + safety.SAFETY_LINE.get(safety.detect_lang(message), safety.SAFETY_LINE["en"])
         return result
 
     def reset(self, session_id):

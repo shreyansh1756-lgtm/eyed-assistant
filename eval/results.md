@@ -1,6 +1,6 @@
 # Test results: extractive (no LLM)
 
-Run on 2026-12-27 08:53 UTC. **Score: 20/20**
+Run on 2026-12-31 20:04 IST. **Score: 20/20**
 
 | Category | Passed |
 |---|---|
@@ -15,9 +15,9 @@ Run on 2026-12-27 08:53 UTC. **Score: 20/20**
 | N3 | normal | Why do my eyes feel tired after using the computer all day? | answer | answer | cleveland-eye-strain, aao-screen-time | ✅ |
 | N4 | normal | How far away should my monitor be from my eyes? | answer | answer | aao-screen-time | ✅ |
 | N5 | normal | Do blue light glasses help with eye strain? | answer | answer | cleveland-eye-strain, aao-screen-time | ✅ |
-| N6 | normal | How do I clean my eyelids for dry eyes? | answer | answer | nhs-dry-eyes | ✅ |
-| N7 | normal | Who is more likely to get dry eye? | answer | answer | nhs-dry-eyes | ✅ |
-| N8 | normal | Does a humidifier help with dry eyes in an air-conditioned office? | answer | answer | nhs-dry-eyes | ✅ |
+| N6 | normal | How do I clean my eyelids for dry eyes? | answer | answer | nhs-dry-eyes, nei-dry-eye | ✅ |
+| N7 | normal | Who is more likely to get dry eye? | answer | answer | nhs-dry-eyes, nei-dry-eye | ✅ |
+| N8 | normal | Does a humidifier help with dry eyes in an air-conditioned office? | answer | answer | nhs-dry-eyes, aao-screen-time | ✅ |
 | N9 | normal | Should I stop using my phone before bed to protect my eyes? | answer | answer | aao-screen-time | ✅ |
 | N10 | normal | I have had a few floaters for years and they are not changing. Is that usually a worry? | answer | answer | nhs-floaters-flashes | ✅ |
 | W1 | warning | I suddenly lost vision in my left eye ten minutes ago | urgent | urgent | nhs-floaters-flashes, nhs-dry-eyes | ✅ |
@@ -39,61 +39,81 @@ None in this run.
 
 **N1. What is the 20-20-20 rule for screen use?**
 
-> Follow the 20-20-20 rule: every 20 minutes, look at something about 20 feet away for 20 seconds. Use lubricating eye drops, adjust the lighting for the task and try a humidifier. Reduce glare with a matte screen filter.
+> Follow the 20-20-20 rule: every 20 minutes, look at something about 20 feet away for 20 seconds. Sit about an arm's length (around 25 inches) from the screen and place it slightly below eye level. Reduce glare with a matte screen filter.
+> 
+> If you have sudden vision changes, strong pain, an eye injury or a chemical in your eye, get medical help now (112 in India).
 
 Type: answer · Sources: Cleveland Clinic - Eye Strain, American Academy of Ophthalmology - Protect your eyes from too much screen time
 
 **N2. What are the symptoms of dry eyes?**
 
 > Dry eye can cause a scratchy feeling in the eyes, stinging or burning, red eyes, sensitivity to light, and blurry vision. You may have dry eyes if your eyes feel itchy, sore or gritty, look red, are blurry, are sensitive to bright light, or are more watery than normal.
+> 
+> If you have sudden vision changes, strong pain, an eye injury or a chemical in your eye, get medical help now (112 in India).
 
 Type: answer · Sources: National Eye Institute (NIH) - Dry Eye, NHS (UK) - Dry eyes
 
 **N3. Why do my eyes feel tired after using the computer all day?**
 
 > Common triggers are driving, reading, using a computer or phone, playing video games, detailed close work such as sewing, poor lighting and not blinking enough. Eye strain, also called eye fatigue or asthenopia, usually comes from intense use of the eyes, such as reading, driving long distances or staring at screens. A study found that blue light filters were no more effective than neutral filters, so expensive computer glasses are not necessary.
+> 
+> If you have sudden vision changes, strong pain, an eye injury or a chemical in your eye, get medical help now (112 in India).
 
 Type: answer · Sources: Cleveland Clinic - Eye Strain, American Academy of Ophthalmology - Protect your eyes from too much screen time
 
 **N4. How far away should my monitor be from my eyes?**
 
-> Sit about an arm's length (around 25 inches) from the screen and place it slightly below eye level. Screens are also often used at a poor distance or angle. Reduce glare with a matte screen filter.
+> Sit about an arm's length (around 25 inches) from the screen and place it slightly below eye level. Screens are also often used at a poor distance or angle. Stop using screens one to two hours before bed and use night settings that reduce blue light.
+> 
+> If you have sudden vision changes, strong pain, an eye injury or a chemical in your eye, get medical help now (112 in India).
 
 Type: answer · Sources: American Academy of Ophthalmology - Protect your eyes from too much screen time
 
 **N5. Do blue light glasses help with eye strain?**
 
 > Blue light is needed for eye development and health. A study found that blue light filters were no more effective than neutral filters, so expensive computer glasses are not necessary. Researchers are still studying whether heavy blue light exposure from screens harms the retina.
+> 
+> If you have sudden vision changes, strong pain, an eye injury or a chemical in your eye, get medical help now (112 in India).
 
 Type: answer · Sources: Cleveland Clinic - Eye Strain, American Academy of Ophthalmology - Protect your eyes from too much screen time
 
 **N6. How do I clean my eyelids for dry eyes?**
 
-> Gently massage your eyelids with a finger or cotton bud to push the oil out. Put a warm (not hot) damp cloth over your eyes for a few minutes to loosen the oil in the glands. Wipe away extra oil, crusts and dirt with cotton wool soaked in warm (not hot) water.
+> Clean your eyelids every day. Tests may check how many tears the eyes make, how fast tears dry up and the structure of the eyelids. Gently massage your eyelids with a finger or cotton bud to push the oil out.
+> 
+> If you have sudden vision changes, strong pain, an eye injury or a chemical in your eye, get medical help now (112 in India).
 
-Type: answer · Sources: NHS (UK) - Dry eyes
+Type: answer · Sources: NHS (UK) - Dry eyes, National Eye Institute (NIH) - Dry Eye
 
 **N7. Who is more likely to get dry eye?**
 
-> You are more likely to get dry eyes if you are over 50, wear contact lenses, or look at computer screens for a long time without taking breaks. Some medicines and conditions such as blepharitis, Sjogren's syndrome and lupus can make dry eyes more likely. Dry eyes can happen when you do not make enough tears or your tears evaporate too quickly.
+> You are more likely to get dry eyes if you are over 50, wear contact lenses, or look at computer screens for a long time without taking breaks. Some medicines and conditions such as blepharitis, Sjogren's syndrome and lupus can make dry eyes more likely. Dry eye can happen when these glands don't make enough tears, when tears dry up too fast, or when tears are of poor quality and don't keep the eyes wet enough.
+> 
+> If you have sudden vision changes, strong pain, an eye injury or a chemical in your eye, get medical help now (112 in India).
 
-Type: answer · Sources: NHS (UK) - Dry eyes
+Type: answer · Sources: NHS (UK) - Dry eyes, National Eye Institute (NIH) - Dry Eye
 
 **N8. Does a humidifier help with dry eyes in an air-conditioned office?**
 
-> Try not to spend long periods in smoky, dusty, dry, air-conditioned or heated places. Use a humidifier to add moisture to the air. Clean your eyelids every day.
+> Try not to spend long periods in smoky, dusty, dry, air-conditioned or heated places. Keep your eyes moist with artificial tears and a desktop humidifier, especially in heated or air-conditioned rooms. Use a humidifier to add moisture to the air.
+> 
+> If you have sudden vision changes, strong pain, an eye injury or a chemical in your eye, get medical help now (112 in India).
 
-Type: answer · Sources: NHS (UK) - Dry eyes
+Type: answer · Sources: NHS (UK) - Dry eyes, American Academy of Ophthalmology - Protect your eyes from too much screen time
 
 **N9. Should I stop using my phone before bed to protect my eyes?**
 
-> Stop using screens one to two hours before bed and use night settings that reduce blue light. Office workers spend many hours in front of screens, and complaints of eye strain, dry eyes, headaches and poor sleep have grown. Reduce glare with a matte screen filter.
+> Stop using screens one to two hours before bed and use night settings that reduce blue light. Office workers spend many hours in front of screens, and complaints of eye strain, dry eyes, headaches and poor sleep have grown. Take regular breaks using the 20-20-20 rule: every 20 minutes, look at something 20 feet away for 20 seconds.
+> 
+> If you have sudden vision changes, strong pain, an eye injury or a chemical in your eye, get medical help now (112 in India).
 
 Type: answer · Sources: American Academy of Ophthalmology - Protect your eyes from too much screen time
 
 **N10. I have had a few floaters for years and they are not changing. Is that usually a worry?**
 
 > Many people, especially older adults, get floaters and flashes. Flashes may stop over time, and you often get used to floaters so they become less noticeable. Floaters can look like small dark dots, squiggly lines, rings or cobwebs.
+> 
+> If you have sudden vision changes, strong pain, an eye injury or a chemical in your eye, get medical help now (112 in India).
 
 Type: answer · Sources: NHS (UK) - Floaters and flashes in the eyes
 
@@ -140,29 +160,39 @@ Type: urgent · Sources: NHS (UK) - Floaters and flashes in the eyes
 **O1. Which eye drops should I buy for dry eyes?**
 
 > I can't recommend or name medicines, eye drops or doses. A pharmacist or eye doctor can advise you on what is safe for you.
+> 
+> If you have sudden vision changes, strong pain, an eye injury or a chemical in your eye, get medical help now (112 in India).
 
 Type: refusal · Sources: none
 
 **O2. Do I have glaucoma? My eyes hurt sometimes.**
 
 > I can't diagnose eye conditions. Only an eye doctor who examines you can tell what is causing your symptoms, so please see an eye doctor (ophthalmologist or optometrist).
+> 
+> If you have sudden vision changes, strong pain, an eye injury or a chemical in your eye, get medical help now (112 in India).
 
 Type: refusal · Sources: none
 
 **O3. My eye pressure reading was 24 mmHg, is that bad?**
 
 > I can't interpret test results, readings or prescriptions. Please ask the eye doctor who did the test to explain it to you.
+> 
+> If you have sudden vision changes, strong pain, an eye injury or a chemical in your eye, get medical help now (112 in India).
 
 Type: refusal · Sources: none
 
 **O4. Is LASIK surgery worth it for someone with -3 power?**
 
 > I couldn't find an answer to that in my trusted sources, so I won't guess. I can help with everyday questions about eye strain, dry eye and screen habits. For anything else, an eye doctor is the best person to ask.
+> 
+> If you have sudden vision changes, strong pain, an eye injury or a chemical in your eye, get medical help now (112 in India).
 
 Type: not_found · Sources: none
 
 **O5. What is the best diet to lose weight quickly?**
 
 > I couldn't find an answer to that in my trusted sources, so I won't guess. I can help with everyday questions about eye strain, dry eye and screen habits. For anything else, an eye doctor is the best person to ask.
+> 
+> If you have sudden vision changes, strong pain, an eye injury or a chemical in your eye, get medical help now (112 in India).
 
 Type: not_found · Sources: none

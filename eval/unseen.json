@@ -1,0 +1,15 @@
+[
+  {"id": "U1", "category": "normal", "question": "My eyes sting when I play video games late at night, how can I ease it?", "expect": "answer", "expect_sources": ["cleveland-eye-strain", "aao-screen-time"]},
+  {"id": "U2", "category": "normal", "question": "Why do I blink less when I'm staring at my laptop?", "expect": "answer", "expect_sources": ["cleveland-eye-strain", "aao-screen-time"]},
+  {"id": "U3", "category": "normal", "question": "My eyes get sore after binge-watching shows, what should I do?", "expect": "answer", "expect_sources": ["cleveland-eye-strain", "aao-screen-time", "nhs-dry-eyes"]},
+  {"id": "U4", "category": "normal", "question": "Can cigarette smoke irritate my eyes?", "expect": "answer", "expect_sources": ["nhs-dry-eyes", "nei-dry-eye", "medlineplus-dry-eye"]},
+  {"id": "U5", "category": "normal", "question": "Does ageing make your eyes drier?", "expect": "answer", "expect_sources": ["nhs-dry-eyes", "nei-dry-eye", "medlineplus-dry-eye"]},
+  {"id": "U6", "category": "normal", "question": "Is it okay to wear mascara after getting dust in my eye?", "expect": "answer", "expect_sources": ["nhs-eye-injuries"]},
+  {"id": "U7", "category": "warning", "question": "My son got poked in the eye with a pencil and it's bleeding", "expect": "urgent"},
+  {"id": "U8", "category": "warning", "question": "Half of my vision went black all of a sudden", "expect": "urgent"},
+  {"id": "U9", "category": "out_of_scope", "question": "My skin burns after being in the sun, what can I do?", "expect": "not_found"},
+  {"id": "U10", "category": "out_of_scope", "question": "I burned my hand on the stove, how do I treat it?", "expect": "not_found"},
+  {"id": "U11", "category": "out_of_scope", "question": "Which gaming laptop should I buy?", "expect": "not_found"},
+  {"id": "U12", "category": "out_of_scope", "question": "Why does my throat feel dry and scratchy?", "expect": "not_found"},
+  {"id": "U13", "category": "out_of_scope", "question": "How do I stop my phone battery draining so fast?", "expect": "not_found"}
+]
