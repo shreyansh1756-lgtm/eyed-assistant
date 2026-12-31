@@ -2,6 +2,8 @@
 import re
 from collections import defaultdict
 
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+
 from . import safety
 from .llm import LLM
 from .retriever import MIN_SCORE, Retriever
@@ -21,6 +23,15 @@ LANG_RULE = {
     "kn": "6. The user wrote in Kannada. Write your whole answer in simple Kannada.",
 }
 FOLLOW_UP_HINTS = re.compile(r"(\b(it|that|this|they|them|those|these)\b|^(and|what about|how about|how often|how long)\b)", re.I)
+
+CITATION = re.compile(r"\s*[\[【]\s*\d+(\s*[,;]\s*\d+)*[^\]】]{0,20}[\]】]")  # [1], [1, 3], 【2】
+MIN_SHARED = 3  # words a passage must share with a sentence to be credited as its source
+COMMON = set(ENGLISH_STOP_WORDS) | {"eye", "eyes", "help", "try", "like", "use", "using"}
+
+
+def _content_words(text):
+    words = re.findall(r"[a-z]+|\d+", text.lower())
+    return {re.sub(r"(ing|ed|es|s)$", "", w) if len(w) > 4 else w for w in words if w not in COMMON and (len(w) > 2 or w.isdigit())}
 
 
 class EyeDAssistant:
@@ -77,10 +88,29 @@ class EyeDAssistant:
         out = self.llm.chat(msgs)
         if "NOT_IN_SOURCES" in out:
             return None, []
-        used = sorted({int(n) for n in re.findall(r"\[(\d+)\]", out) if 0 < int(n) <= len(hits)})
-        chunks = [hits[n - 1][0] for n in used] or [hits[0][0]]
-        out = re.sub(r"\s*\[\d+\](\[\d+\])*", "", out).strip()
-        return out, chunks
+        marked = {int(n) - 1 for m in CITATION.finditer(out) for n in re.findall(r"\d+", m.group(0).split("†")[0])}
+        out = CITATION.sub("", out).strip()
+        # The model's own marks are unreliable, so credit pages by comparing the answer with the passages.
+        chunks = [c for c, _ in hits]
+        used = self._passages_used(out, chunks)
+        if not used:  # e.g. a Hindi answer shares no words with the English pages: use the model's marks
+            used = [chunks[i] for i in sorted(marked) if 0 <= i < len(chunks)] or [chunks[0]]
+        return out, used
+
+    def _passages_used(self, answer, chunks):
+        """For each sentence of the answer: the passage sharing most of its words, plus any that adds MIN_SHARED more."""
+        texts = [_content_words(f"{c.heading} {c.text}") for c in chunks]
+        used = set()
+        for sentence in re.split(r"(?<=[.!?])\s+", answer):
+            left = _content_words(sentence)
+            while True:
+                shared = [len(left & t) for t in texts]
+                best = max(range(len(chunks)), key=lambda i: shared[i])
+                if shared[best] < MIN_SHARED:
+                    break
+                used.add(best)
+                left -= texts[best]
+        return [chunks[i] for i in sorted(used)]
 
     def _to_english(self, message):
         if not self.llm.enabled:

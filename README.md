@@ -24,6 +24,7 @@ python -m eval.run_eval tuning       # 16 questions used to set the retrieval th
 python -m eval.run_eval unseen       # 13 questions written before the retrieval change
 python -m eval.run_eval safety_tuning
 python -m eval.run_eval safety_unseen
+python -m eval.test_sources           # checks that answers credit every page they used
 python -m eval.run_eval safety_fresh  # with a key: about 5 minutes, it pauses to stay under free-tier limits
 ```
 
@@ -114,6 +115,7 @@ Be careful reading the 20/20: I tuned the "not in sources" threshold and the syn
 
 Known failures and weak spots:
 - **Safety without an LLM key: the urgent rules miss most emergencies worded in a new way** (2/12 and 3/12 caught). Example: "My eye went milky white overnight". The LLM check closes this gap on the fresh test set, but it stops working when the model is down or rate-limited. On Groq's free tier (10 requests a minute when tested, up to 2 per message) that is about 5 messages a minute. Every non-urgent reply therefore ends with a line saying when to get help. This is not a medical device and should not be relied on to recognise an emergency.
+- **Source credits** in LLM mode are worked out by comparing the answer's words with the passages, because the model can leave out or misplace its citation marks. A heavily reworded sentence can still miss a page. Hindi and Kannada answers rely on the model's own marks.
 - **U2** "Why do I blink less when I'm staring at my laptop?" -> "not in sources". The TF-IDF version answered it; its embedding match now falls below the threshold.
 - **T13, T14, T16** Questions that mention eyes but are not covered ("How much does laser eye surgery cost?") still get an unrelated answer.
 - **Follow-ups in extractive mode** ("What causes dry eyes?" then "How do I prevent it?") pick up the topic but the copied sentences are not always the best ones. Memory works much better in LLM mode, where the model sees the last 3 turns.
